@@ -1,0 +1,78 @@
+{
+  "modelo": "XGBoost",
+  "corte": 0.13777422904968262,
+  "custo_por_alerta": 10.0,
+  "horas_teste": 389,
+  "ranking": {
+    "XGBoost": {
+      "PR-AUC": 0.9959,
+      "ROC-AUC": 1.0
+    },
+    "Isolation Forest": {
+      "PR-AUC": 0.183,
+      "ROC-AUC": 0.8834
+    },
+    "XGBoost com todas as variáveis": {
+      "PR-AUC": 1.0,
+      "ROC-AUC": 1.0
+    }
+  },
+  "resultados": {
+    "XGBoost": {
+      "alertas": 4546,
+      "alertas_por_dia": 280.4730077120823,
+      "fraudes": 4245,
+      "fraudes_pegas": 4241,
+      "recall": 0.999057714958775,
+      "precisao": 0.932908051033876,
+      "valor_fraude_total": 6702594765.359999,
+      "pct_valor_pego": 0.9999093889961634,
+      "custo_total": 652788.8399991989
+    },
+    "Isolation Forest": {
+      "alertas": 387582,
+      "alertas_por_dia": 23912.51413881748,
+      "fraudes": 4245,
+      "fraudes_pegas": 4167,
+      "recall": 0.9816254416961131,
+      "precisao": 0.010751273278944843,
+      "valor_fraude_total": 6702594765.359999,
+      "pct_valor_pego": 0.9995117313630667,
+      "custo_total": 7148486.809998512
+    },
+    "XGBoost com todas as variáveis": {
+      "alertas": 4247,
+      "alertas_por_dia": 262.02570694087404,
+      "fraudes": 4245,
+      "fraudes_pegas": 4245,
+      "recall": 1.0,
+      "precisao": 0.9995290793501295,
+      "valor_fraude_total": 6702594765.359999,
+      "pct_valor_pego": 1.0000000000000002,
+      "custo_total": 42469.99999809265
+    },
+    "Regra atual do sistema": {
+      "alertas": 13,
+      "alertas_por_dia": 0.8020565552699229,
+      "fraudes": 4245,
+      "fraudes_pegas": 13,
+      "recall": 0.003062426383981154,
+      "precisao": 1.0,
+      "valor_fraude_total": 6702594765.359999,
+      "pct_valor_pego": 0.010585757695913627,
+      "custo_total": 6631642851.239999
+    },
+    "Sem nenhum controle": {
+      "alertas": 0,
+      "alertas_por_dia": 0.0,
+      "fraudes": 4245,
+      "fraudes_pegas": 0,
+      "recall": 0.0,
+      "precisao": 0.0,
+      "valor_fraude_total": 6702594765.359999,
+      "pct_valor_pego": 0.0,
+      "custo_total": 6702594765.359999
+    }
+  },
+  "psi_score": 0.06618479674096946
+}

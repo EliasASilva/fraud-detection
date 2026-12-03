@@ -1,0 +1,11 @@
+# Tema do simulador (cores-base do Streamlit)
+[theme]
+base = "dark"
+primaryColor = "#8B9CFF"
+backgroundColor = "#0B1020"
+secondaryBackgroundColor = "#121933"
+textColor = "#E6E8F0"
+
+# Esconde a maior parte da barra de ferramentas do Streamlit (botão Deploy etc.)
+[client]
+toolbarMode = "minimal"

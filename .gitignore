@@ -1,0 +1,23 @@
+# Ambiente virtual
+.venv/
+venv/
+
+# Dados: o CSV do Kaggle não pode ser redistribuído, e o lake é grande demais
+data/raw/*
+!data/raw/.gitkeep
+data/lake/
+
+# Experimentos do MLflow (ficam só no seu computador)
+mlflow.db
+mlruns/
+mlartifacts/
+
+# Modelos grandes (os resumos .csv/.json pequenos vão para o GitHub)
+models/*.joblib
+
+# Temporários
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
