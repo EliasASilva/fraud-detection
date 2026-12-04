@@ -1,6 +1,6 @@
 {
   "modelo": "XGBoost",
-  "corte": 0.13777422904968262,
+  "corte": 0.11774050444364548,
   "custo_por_alerta": 10.0,
   "horas_teste": 389,
   "ranking": {
@@ -19,15 +19,15 @@
   },
   "resultados": {
     "XGBoost": {
-      "alertas": 4546,
-      "alertas_por_dia": 280.4730077120823,
+      "alertas": 4547,
+      "alertas_por_dia": 280.53470437017995,
       "fraudes": 4245,
-      "fraudes_pegas": 4241,
-      "recall": 0.999057714958775,
-      "precisao": 0.932908051033876,
+      "fraudes_pegas": 4242,
+      "recall": 0.9992932862190813,
+      "precisao": 0.9329228062458764,
       "valor_fraude_total": 6702594765.359999,
-      "pct_valor_pego": 0.9999093889961634,
-      "custo_total": 652788.8399991989
+      "pct_valor_pego": 0.9999255961866327,
+      "custo_total": 544168.609998703
     },
     "Isolation Forest": {
       "alertas": 387582,
@@ -41,15 +41,15 @@
       "custo_total": 7148486.809998512
     },
     "XGBoost com todas as variáveis": {
-      "alertas": 4247,
-      "alertas_por_dia": 262.02570694087404,
+      "alertas": 4246,
+      "alertas_por_dia": 261.96401028277637,
       "fraudes": 4245,
       "fraudes_pegas": 4245,
       "recall": 1.0,
-      "precisao": 0.9995290793501295,
+      "precisao": 0.9997644842204427,
       "valor_fraude_total": 6702594765.359999,
       "pct_valor_pego": 1.0000000000000002,
-      "custo_total": 42469.99999809265
+      "custo_total": 42459.99999809265
     },
     "Regra atual do sistema": {
       "alertas": 13,
@@ -74,5 +74,5 @@
       "custo_total": 6702594765.359999
     }
   },
-  "psi_score": 0.06618479674096946
+  "psi_score": 0.05044019845807788
 }

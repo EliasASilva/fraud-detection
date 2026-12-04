@@ -127,7 +127,7 @@ with c1:
     html(cartao("Valor fraudado evitado", pct(r_mod["pct_valor_pego"]),
                 f"Regra atual do sistema: {pct(r_regra['pct_valor_pego'])}", POSITIVO))
 with c2:
-    html(cartao("Fraudes pegas", f"{r_mod['fraudes_pegas']} de {r_mod['fraudes']}",
+    html(cartao("Fraudes pegas", f"{br(r_mod['fraudes_pegas'])} de {br(r_mod['fraudes'])}",
                 f"Recall de {pct(r_mod['recall'])}"))
 with c3:
     html(cartao("Alertas por dia", br(r_mod["alertas_por_dia"]),
@@ -161,15 +161,18 @@ with col_sim:
 <div><div class="rotulo" style="margin:0;">Precisão</div>
 <div class="numero" style="font-size:1.8rem;">{pct(linha['precisao'])}</div></div>
 </div>
-<div class="legenda">Custo total no período: {br(linha['custo_total'])} (fraude que passou + {br(resumo['custo_por_alerta'])} por alerta revisado)</div>
+<div class="legenda">Custo total no período: R$ {br(linha['custo_total'])} (fraude que passou + R$ {br(resumo['custo_por_alerta'])} por alerta revisado)</div>
 </div>
 """)
     dados_curva = curva.assign(alertas_dia=curva["alertas"] / dias,
                                valor_pego=curva["pct_valor_pego"] * 100)
     linha_chart = (
         alt.Chart(dados_curva).mark_line(color=DESTAQUE, strokeWidth=2.5)
-        .encode(x=alt.X("alertas_dia:Q", scale=alt.Scale(type="log"), title="Alertas por dia (escala log)"),
-                y=alt.Y("valor_pego:Q", title="% do valor fraudado evitado"),
+        .encode(x=alt.X("alertas_dia:Q", scale=alt.Scale(type="log"), title="Alertas por dia (escala log)",
+                          axis=alt.Axis(values=[1, 10, 100, 1000, 10000, 100000],
+                                        labelExpr="replace(format(datum.value, ',.0f'), ',', '.')")),
+                y=alt.Y("valor_pego:Q", title="% do valor fraudado evitado",
+                          axis=alt.Axis(labelExpr="format(datum.value, '.0f') + '%'")),
                 tooltip=[alt.Tooltip("alertas_dia:Q", format=",.0f", title="Alertas/dia"),
                          alt.Tooltip("valor_pego:Q", format=".1f", title="% evitado")])
     )
@@ -187,7 +190,7 @@ with col_top:
         Hora=top["passo"], Tipo=top["tipo"].map({"TRANSFER": "Transferência", "CASH_OUT": "Saque"}),
         Valor=top["valor"].map(lambda v: br(v)),
         **{"Zerou a conta": (top["saldo_origem_antes"] > 0) & (top["saldo_origem_depois"] == 0)},
-        Score=top["score"].round(3),
+        Score=top["score"].map(lambda v: br(v, 3)),
         **{"Era fraude?": top[config.ALVO].map({1: "Sim", 0: "Não"})},
     )[["Hora", "Tipo", "Valor", "Zerou a conta", "Score", "Era fraude?"]]
     st.dataframe(tabela, hide_index=True, height=430, width="stretch")
@@ -200,7 +203,8 @@ d = drift.reset_index().rename(columns={drift.index.name or "index": "variavel"}
 d["variavel"] = d["variavel"].map(config.DESCRICOES).fillna(d["variavel"])
 graf_drift = (
     alt.Chart(d).mark_bar(cornerRadius=4, height=14)
-    .encode(x=alt.X("psi:Q", title="PSI  (até 0,10 estável · 0,10–0,25 moderado · acima de 0,25 forte)"),
+    .encode(x=alt.X("psi:Q", title="PSI  (até 0,10 estável · 0,10–0,25 moderado · acima de 0,25 forte)",
+                    axis=alt.Axis(tickCount=8, labelExpr="replace(format(datum.value, '.2f'), '.', ',')")),
             y=alt.Y("variavel:N", sort="-x", title=None, axis=alt.Axis(labelLimit=320)),
             color=alt.condition("datum.psi < 0.10", alt.value(DESTAQUE), alt.value(NEGATIVO)))
     .properties(height=30 * len(d), background="transparent")

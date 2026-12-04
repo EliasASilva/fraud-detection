@@ -244,6 +244,7 @@ PSI do score do modelo: **{num(psi_score, 3)}**
 |---|---|---|---|---|
 | **{nome_sup}** | **{pct(tab.loc[nome_sup, 'pct_valor_pego'])}** | {int(tab.loc[nome_sup, 'fraudes_pegas'])} de {int(tab.loc[nome_sup, 'fraudes'])} | {num(tab.loc[nome_sup, 'alertas_por_dia'])} | {pct(tab.loc[nome_sup, 'precisao'])} |
 | Isolation Forest | {pct(tab.loc['Isolation Forest', 'pct_valor_pego'])} | {int(tab.loc['Isolation Forest', 'fraudes_pegas'])} de {int(tab.loc['Isolation Forest', 'fraudes'])} | {num(tab.loc['Isolation Forest', 'alertas_por_dia'])} | {pct(tab.loc['Isolation Forest', 'precisao'])} |
+| {nome_sup} com todas as variáveis (vazamento) | {pct(tab.loc[nome_sup + ' com todas as variáveis', 'pct_valor_pego'])} | {int(tab.loc[nome_sup + ' com todas as variáveis', 'fraudes_pegas'])} de {int(tab.loc[nome_sup + ' com todas as variáveis', 'fraudes'])} | {num(tab.loc[nome_sup + ' com todas as variáveis', 'alertas_por_dia'])} | {pct(tab.loc[nome_sup + ' com todas as variáveis', 'precisao'])} |
 | Regra atual do sistema | {pct(tab.loc['Regra atual do sistema', 'pct_valor_pego'])} | {int(tab.loc['Regra atual do sistema', 'fraudes_pegas'])} de {int(tab.loc['Regra atual do sistema', 'fraudes'])} | {num(tab.loc['Regra atual do sistema', 'alertas_por_dia'])} | {pct(tab.loc['Regra atual do sistema', 'precisao'])} |
 
 - **PR-AUC:** {num(rankings[nome_sup]['PR-AUC'], 3)} no {nome_sup} contra {num(rankings['Isolation Forest']['PR-AUC'], 3)} no Isolation Forest (um modelo aleatório teria {num(teste[A].mean(), 4)}).

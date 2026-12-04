@@ -29,13 +29,14 @@ Período de teste: horas 355 a 743 da simulação (552.491 transações, 4.245 f
 
 | | Valor fraudado evitado | Fraudes pegas | Alertas por dia | Precisão |
 |---|---|---|---|---|
-| **XGBoost** | **100,0%** | 4241 de 4245 | 280 | 93,3% |
+| **XGBoost** | **100,0%** | 4242 de 4245 | 281 | 93,3% |
 | Isolation Forest | 100,0% | 4167 de 4245 | 23.913 | 1,1% |
+| XGBoost com todas as variáveis (vazamento) | 100,0% | 4245 de 4245 | 262 | 100,0% |
 | Regra atual do sistema | 1,1% | 13 de 4245 | 1 | 100,0% |
 
 - **PR-AUC:** 0,996 no XGBoost contra 0,183 no Isolation Forest (um modelo aleatório teria 0,0077).
 - **Custo total** (fraude que passou + 10 por alerta revisado): **100,0% menor** do que sem nenhum controle.
-- **Drift:** PSI do score do modelo entre treino e teste de 0,066 (estável).
+- **Drift:** PSI do score do modelo entre treino e teste de 0,050 (estável).
 <!-- RESULTADOS:FIM -->
 
 <p align="center">
@@ -81,7 +82,8 @@ flowchart LR
 ## Limitações
 
 - **O PaySim é sintético.** Ele imita padrões de uma operadora real, mas os resultados são mais otimistas do que seriam em produção.
-- **As variáveis de "saldo que não fecha"** (`erro_saldo_origem`, `erro_saldo_destino`) são muito fortes nesta base, em parte por uma característica do simulador. Num banco real, elas teriam que ser validadas com a área de negócio antes de ir para produção.
+- **Vazamento de dados identificado e tratado.** A primeira versão do modelo acertou 100% das fraudes sem nenhum alarme falso, o que é bom demais para ser verdade. A causa: os saldos *depois* da transação (e os "erros de saldo" calculados a partir deles) só existem depois que a transação acontece, e no PaySim eles carregam um defeito do simulador que entrega a fraude. O modelo principal usa só o que se sabe **no momento da decisão** (valor, saldo antes, % do saldo usado, hora e histórico da conta de destino). A versão com todas as variáveis fica na tabela apenas como comparação.
+- **Mesmo sem vazamento, o PaySim é fácil demais.** No simulador, a fraude quase sempre transfere o saldo inteiro da conta, então o "% do saldo usado" sozinho já denuncia a maioria dos casos. É uma informação legítima (conhecida antes de aprovar a transação) e um padrão real de golpe, mas numa base real os fraudadores variam o comportamento e o resultado seria bem mais modesto.
 - **O histórico do cliente de origem não foi usado**, porque no PaySim quase todo cliente aparece uma vez só.
 
 ## Como rodar
