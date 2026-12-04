@@ -11,7 +11,8 @@
 ![MLflow](https://img.shields.io/badge/MLflow-0194E2?logo=mlflow&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white)
 
-![Painel de monitoramento](reports/figuras/painel.png)
+![Painel de monitoramento](reports/painel_1.png)
+![Drift das variáveis](reports/painel_2.png)
 
 ## Resumo
 
